@@ -38,28 +38,28 @@ export default function Projects(){
   return(<Wrap id="projects">
     <style>{`.pj-spin{transform-origin:100px 100px;animation:pjs 40s linear infinite}.pj-spin-r{transform-origin:100px 100px;animation:pjs 28s linear infinite reverse}@keyframes pjs{to{transform:rotate(360deg)}}.pj-scan{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#7dd3fc,transparent);box-shadow:0 0 14px #7dd3fc;animation:pjscan 6s ease-in-out infinite}@keyframes pjscan{0%,100%{top:4%;opacity:0}15%,85%{opacity:.8}50%{top:96%}}`}</style>
     <Heading n="03" label="Projects" title="Selected work" sub="Select a project to open its file."/>
-    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14">
-      <Reveal>
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14">
+      <Reveal className="min-w-0">
         <div role="tablist" aria-label="Projects" aria-orientation="vertical" onKeyDown={onKey}
-          className="-mx-5 flex gap-1 overflow-x-auto px-5 pb-1 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0 lg:pb-0">
+          className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 lg:flex-col lg:gap-0">
           {projects.map((q,k)=>{const on=k===i;return(
             <button key={q.title} id={`tab-${k}`} role="tab" aria-selected={on} aria-controls="proj-panel" tabIndex={on?0:-1} onClick={()=>setI(k)}
-              className={`relative flex shrink-0 items-baseline gap-4 px-1 pb-3 pt-3 text-left transition-colors lg:border-b lg:border-sky-300/15 lg:py-5 lg:pl-6 ${on?"text-white":"text-slate-500 hover:text-slate-200"}`}>
-              {on&&<motion.span layoutId="pj-bar" className="absolute bottom-0 left-0 h-0.5 w-full bg-sky-300 shadow-[0_0_12px_#7dd3fc] lg:inset-y-0 lg:h-auto lg:w-0.5"/>}
+              className={`relative flex shrink-0 items-baseline gap-3 rounded-full border px-4 py-2.5 text-left transition-colors lg:gap-4 lg:rounded-none lg:border-0 lg:border-b lg:border-sky-300/15 lg:py-5 lg:pl-6 ${on?"border-sky-300/50 bg-sky-300/15 text-white lg:bg-transparent":"border-sky-300/20 text-slate-400 hover:text-slate-100"}`}>
+              {on&&<motion.span layoutId="pj-bar" className="absolute hidden bg-sky-300 shadow-[0_0_12px_#7dd3fc] lg:left-0 lg:block lg:inset-y-0 lg:w-0.5"/>}
               <span className={`tag ${on?"":"!text-slate-600"}`}>{pad(k+1)}</span>
-              <span className="whitespace-nowrap font-display font-bold leading-none tracking-tight text-[clamp(1.25rem,3vw,2.75rem)] lg:whitespace-normal">{q.title}</span>
+              <span className="whitespace-nowrap font-display font-bold leading-none tracking-tight text-base sm:text-lg lg:whitespace-normal lg:text-[clamp(1.5rem,2.6vw,2.75rem)]">{q.title}</span>
             </button>);})}
         </div>
       </Reveal>
-      <Reveal delay={.08}>
+      <Reveal delay={.08} className="min-w-0">
         <div id="proj-panel" role="tabpanel" aria-labelledby={`tab-${i}`} className="hud glass p-3 lg:sticky lg:top-28">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={i} initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-10}} transition={{duration:.28}}>
               <Visual p={p} Icon={Icon}/>
               <div className="p-4 sm:p-6">
-                <h3 className="font-display font-bold leading-[.95] tracking-[-0.03em] text-white text-[clamp(2rem,4vw,3.5rem)]">{p.title}</h3>
+                <h3 className="font-display font-bold leading-[.95] tracking-[-0.03em] text-white text-[clamp(1.75rem,4vw,3.5rem)]">{p.title}</h3>
                 <p className="mt-4 text-lg text-slate-300">{p.desc}</p>
-                <dl className="mt-6 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-sky-300/15 bg-sky-300/15 text-left">
+                <dl className="mt-6 grid grid-cols-1 gap-px min-[440px]:grid-cols-3 overflow-hidden rounded-lg border border-sky-300/15 bg-sky-300/15 text-left">
                   {[["File",`PRJ-${pad(i+1)}`],["Stack",`${p.tech.length} technologies`],["Links",p.github||p.demo?"Available":"Pending"]].map(([k,v])=>(
                     <div key={k} className="bg-black/60 px-3 py-3"><dt className="tag !text-[10px] !text-slate-500">{k}</dt><dd className="mt-1 font-mono text-sm text-sky-100">{v}</dd></div>))}
                 </dl>

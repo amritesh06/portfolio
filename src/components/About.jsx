@@ -66,12 +66,12 @@ export default function About(){
           <div><h3 className="font-display text-xl font-bold leading-tight text-white">B.Tech in Computer Science and Engineering (AI &amp; ML)</h3>
             <p className="mt-1 text-slate-400">College of Engineering &amp; Management, Kolaghat · 2023–2027</p>
             <p className="tag mt-3 !text-sky-100">CGPA 7.12 · Sem 1–6</p>
-            </div>
+            <p className="mt-3 text-sm text-slate-500">Basudebpur H.P. Institution: WBBSE 95% (2021), WBCHSE 66% (2023)</p></div>
         </Reveal>
       </div>
     </div>
     <Reveal className="mt-24 grid grid-cols-2 border-y border-sky-300/15 md:grid-cols-4">
-      {stats.map(([n,l])=><div key={l} className="border-sky-300/15 px-5 py-10 md:border-l md:first:border-l-0"><div className="text-grad font-display font-bold leading-none tracking-tighter text-[clamp(3rem,7vw,6rem)]">{n}</div><div className="tag mt-3 !text-slate-400">{l}</div></div>)}
+      {stats.map(([n,l])=><div key={l} className="border-sky-300/15 px-4 py-7 sm:px-5 sm:py-10 md:border-l md:first:border-l-0"><div className="text-grad font-display font-bold leading-none tracking-tighter text-[clamp(3rem,7vw,6rem)]">{n}</div><div className="tag mt-3 !text-slate-400">{l}</div></div>)}
     </Reveal>
   </Wrap>);
 }

@@ -19,3 +19,7 @@ section[id]{scroll-margin-top:5rem}
 .btn-ghost:hover{border-color:#7dd3fc;background:rgba(125,211,252,.14);transform:translateY(-2px)}
 .grid-bg,.blob{display:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+html,body{max-width:100%;overflow-x:clip}
+h1,h2,h3,p{overflow-wrap:break-word}
+a,button{-webkit-tap-highlight-color:transparent}
+@media (max-width:640px){.btn{padding:.75rem 1.25rem;font-size:.9rem}}

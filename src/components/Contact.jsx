@@ -16,7 +16,7 @@ export default function Contact(){
   const social=[[ok(links.email)&&`mailto:${links.email}`,Mail,"Email"],[links.github,Github,"GitHub"],[ok(links.linkedin)&&links.linkedin,Linkedin,"LinkedIn"]].filter(s=>s[0]);
   const msg={config:"Form not configured yet. Set VITE_FORMSPREE_ID (see README).",error:"Couldn't send your message. Try again or email me directly.",done:"Message sent. Thanks, I'll reply soon."}[st];
   return(<Wrap id="contact">
-    <div className="relative overflow-hidden glass p-8 sm:p-14 grid lg:grid-cols-2 gap-12">
+    <div className="relative overflow-hidden glass p-6 sm:p-14 grid lg:grid-cols-2 gap-12">
       <div className="blob absolute -top-20 -right-20 h-72 w-72 rounded-full bg-indigo-600/20 blur-3xl"/>
       <Reveal className="relative"><p className="tag mb-6">05 — Contact</p>
         <h2 className="font-display font-bold leading-[.92] tracking-[-0.04em] text-white text-[clamp(2.5rem,6vw,5.5rem)]">Have an idea? <span className="text-grad">Let's build something great.</span></h2>

@@ -9,7 +9,7 @@ const cmds={
   help:()=>["Commands:","  about        who I am","  education    degree and years","  skills [area]  e.g. skills frontend","  projects     list all projects","  project <n|name>  details, e.g. project 2","  contact      how to reach me","  open <github|linkedin|resume>","  goto <section>  jump to a page section","  ls, history, date, echo, clear"],
   about:()=>[intro,"Interested in full-stack development, artificial intelligence and computer vision."],
   whoami:()=>[intro],
-  education:()=>["B.Tech in Computer Science and Engineering (AI & ML)","College of Engineering & Management, Kolaghat · 2023–2027","CGPA (Sem 1–6): 7.12","Basudebpur H.P. Institution: WBBSE 95% (2021), WBCHSE 66% (2023)"],
+  education:()=>["B.Tech in Computer Science and Engineering (AI & ML)","College of Engineering & Management, Kolaghat","2023–2027"],
   skills:([q])=>{
     const g=q?skills.filter(s=>s.group.toLowerCase().includes(q.toLowerCase())):skills;
     return g.length?g.map(s=>`${s.group}: ${s.items.join(", ")}`):[`No skill area matches '${q}'. Try: ${skills.map(s=>s.group.split(" ")[0].toLowerCase()).join(", ")}`];
@@ -73,7 +73,7 @@ export default function Terminal(){
         <span className="h-3 w-3 rounded-full bg-rose-400/80"/><span className="h-3 w-3 rounded-full bg-amber-300/80"/><span className="h-3 w-3 rounded-full bg-emerald-400/80"/>
         <span className="ml-3 text-xs text-slate-500">amritesh@dev: ~</span>
       </div>
-      <div ref={body} role="log" aria-live="polite" className="h-[22rem] overflow-y-auto space-y-3 p-5 leading-relaxed">
+      <div ref={body} role="log" aria-live="polite" className="h-[20rem] sm:h-[22rem] overflow-y-auto space-y-3 p-5 leading-relaxed">
         {log.map((e,i)=>(
           <div key={i}>
             {!e.intro&&<p className="text-slate-100"><span className="text-sky-400">$ </span>{e.cmd}</p>}
