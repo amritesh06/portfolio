@@ -1,5 +1,5 @@
-import {motion} from "framer-motion";import {Code2,Layout,Server,Brain,Wrench} from "lucide-react";import {Wrap,Heading} from "./ui";import {skills} from "../data";
-const I={Code2,Layout,Server,Brain,Wrench};
+import {motion} from "framer-motion";import {Code2,Layout,Server,Brain,Wrench,Database,BookOpen} from "lucide-react";import {Wrap,Heading} from "./ui";import {skills} from "../data";
+const I={Code2,Layout,Server,Brain,Wrench,Database,BookOpen};
 export default function Skills(){
   return(<Wrap id="skills">
     <Heading n="02" label="Skills" title="Skills & technologies" sub="The tools I reach for across the stack."/>

@@ -18,7 +18,7 @@ export default function Contact(){
   return(<Wrap id="contact">
     <div className="relative overflow-hidden glass p-8 sm:p-14 grid lg:grid-cols-2 gap-12">
       <div className="blob absolute -top-20 -right-20 h-72 w-72 rounded-full bg-indigo-600/20 blur-3xl"/>
-      <Reveal className="relative"><p className="tag mb-6">06 — Contact</p>
+      <Reveal className="relative"><p className="tag mb-6">05 — Contact</p>
         <h2 className="font-display font-bold leading-[.92] tracking-[-0.04em] text-white text-[clamp(2.5rem,6vw,5.5rem)]">Have an idea? <span className="text-grad">Let's build something great.</span></h2>
         <p className="mt-6 text-xl text-slate-300">{ok(links.email)?links.email:"[ADD YOUR EMAIL]"}</p>
         <div className="mt-6 flex gap-3">{social.map(([h,Icon,l])=><a key={l} href={h} target="_blank" rel="noreferrer" aria-label={l} className="btn btn-ghost !px-3.5"><Icon size={18}/></a>)}</div>
