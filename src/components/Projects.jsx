@@ -1,9 +1,9 @@
 import {useState} from "react";
 import {AnimatePresence,motion} from "framer-motion";
-import {Briefcase,Bot,ImageOff,Film,BarChart3,Hand,FileText,Github,ExternalLink,ArrowLeft,ArrowRight} from "lucide-react";
+import {Briefcase,Bot,ImageOff,Film,BarChart3,Hand,FileText,Palette,Github,ExternalLink,ArrowLeft,ArrowRight} from "lucide-react";
 import {Wrap,Heading,Reveal} from "./ui";import {projects} from "../data";
 
-const I={Briefcase,Bot,ImageOff,Film,BarChart3,Hand,FileText};
+const I={Briefcase,Bot,ImageOff,Film,BarChart3,Hand,FileText,Palette};
 const pad=n=>String(n).padStart(2,"0");
 const Btn=({href,Icon,label})=>href
   ?<a href={href} target="_blank" rel="noreferrer" className="btn btn-primary !py-2.5"><Icon size={16}/>{label}</a>
@@ -34,7 +34,7 @@ export default function Projects(){
     if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();go(i+1)}
     if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();go(i-1)}
   };
-  const p=projects[i],Icon=I[p.icon];
+  const p=projects[i],Icon=I[p.icon]||Briefcase;
   return(<Wrap id="projects">
     <style>{`.pj-spin{transform-origin:100px 100px;animation:pjs 40s linear infinite}.pj-spin-r{transform-origin:100px 100px;animation:pjs 28s linear infinite reverse}@keyframes pjs{to{transform:rotate(360deg)}}.pj-scan{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#7dd3fc,transparent);box-shadow:0 0 14px #7dd3fc;animation:pjscan 6s ease-in-out infinite}@keyframes pjscan{0%,100%{top:4%;opacity:0}15%,85%{opacity:.8}50%{top:96%}}`}</style>
     <Heading n="03" label="Projects" title="Selected work" sub="Select a project to open its file."/>

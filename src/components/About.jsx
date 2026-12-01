@@ -30,7 +30,7 @@ function Portrait(){
           <p className="tag absolute bottom-4 left-4 !text-sky-100/80">AI &amp; ML · Full-Stack</p>
         </div>
         <div style={{transform:"translateZ(50px)"}} className="glass absolute -left-4 bottom-16 px-4 py-3 shadow-2xl shadow-black/50">
-          <p className="font-display text-lg font-bold leading-tight text-white">B.Tech CSE</p>
+          <p className="font-display text-lg font-bold leading-tight text-white">B.Tech CSE [AIML]</p>
           <p className="tag mt-1 !text-slate-300">2023–2027</p>
         </div>
         <div style={{transform:"translateZ(40px)"}} className="glass absolute -right-3 top-14 flex items-center gap-2 px-4 py-2.5 shadow-2xl shadow-black/50">
@@ -52,7 +52,7 @@ export default function About(){
         <Reveal delay={.05} className="mt-10 space-y-5 text-lg leading-relaxed text-slate-300 sm:text-xl">
           <p>AI &amp; ML undergraduate pursuing a B.Tech in Computer Science and Engineering, with hands-on experience in Python, JavaScript, computer vision and web development. I build AI-powered applications with OpenCV, YOLO, MediaPipe and Flask, from real-time object detection to gesture-controlled hardware and responsive web apps.</p>
           <p className="border-l-2 border-sky-300 pl-5 font-display text-2xl font-semibold leading-snug text-white">Build it simply, make it work, then make it better.</p>
-          <p className="text-slate-400">Outside of code: [ADD YOUR INTERESTS]</p>
+          <p className="text-slate-400">Outside of code: Photography, Music</p>
         </Reveal>
         <div className="mt-12 border-t border-sky-300/15">
           {focus.map(([Icon,t,d],i)=>(
